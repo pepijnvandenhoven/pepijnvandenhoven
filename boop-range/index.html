@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Boop Range</title>
 <style>
 :root{--app-primary-background:var(--cct-night);--app-primary-foreground:var(--cct-menu-text);--app-secondary-foreground:var(--cct-menu-dim);--app-input-background:var(--cct-dusk);--app-input-border:var(--cct-twilight);--app-spinner-foreground:var(--cct-pink);--app-claude-orange:var(--cct-cyan);--app-monospace-font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--vscode-font-family:system-ui,-apple-system,"Segoe UI",sans-serif;--vscode-chat-font-size:14px;--demo-accent:var(--cct-cyan);--demo-green:var(--cct-party-green)}
@@ -20,7 +21,7 @@ body{display:flex;flex-direction:column;background:var(--app-primary-background)
 .demo-form{display:flex;flex:1;align-items:center;gap:8px;min-width:0;margin:0}
 .demo-text{flex:1;min-width:0;max-height:6lh;padding:2px 0;border:0;outline:none;background:none;color:var(--app-primary-foreground);font:inherit;resize:none;field-sizing:content}
 .demo-text::placeholder{color:var(--app-secondary-foreground)}
-@media (pointer:coarse){.demo-text{font-size:16px}}
+.demo-text{font-size:13px}
 .inputContainer_in:has(.demo-text:focus){border-color:var(--demo-accent)}
 .demo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .demo-send{padding:4px 12px;border:1px solid var(--app-spinner-foreground);border-radius:6px;background:none;color:var(--app-primary-foreground);font:inherit;cursor:pointer}
@@ -46,8 +47,10 @@ body{display:flex;flex-direction:column;background:var(--app-primary-background)
 .demo-own .demo-speaker{color:var(--app-secondary-foreground)}
 .demo-greentext{color:var(--demo-green)}
 .demo-mascot{display:flex;padding:2px;border:0;border-radius:4px;background:none;color:var(--demo-accent);cursor:pointer}
-.demo-mascot:focus-visible,.demo-theme:focus-visible{outline:1px solid var(--demo-accent)}
-.demo-theme{position:fixed;z-index:30;top:12px;right:12px;width:32px;height:32px;padding:0;border:1px solid var(--app-input-border);border-radius:8px;background:var(--app-input-background);color:var(--app-primary-foreground);font:16px/1 var(--vscode-font-family);cursor:pointer}
+.demo-mascot:focus-visible,.demo-corner>button:focus-visible{outline:1px solid var(--demo-accent)}
+.demo-corner{position:fixed;z-index:30;top:12px;right:12px;display:flex;gap:8px}
+.demo-corner>button{width:32px;height:32px;padding:0;border:1px solid var(--app-input-border);border-radius:8px;background:var(--app-input-background);color:var(--app-primary-foreground);font:16px/1 var(--vscode-font-family);cursor:pointer}
+.demo-corner>button[hidden]{display:none}
 .demo-invader{display:block;width:22px;height:17px;fill:currentColor;shape-rendering:crispEdges}
 .spinnerRow_chat{display:flex;align-items:center;height:1.85em;margin-top:4px}
 .container_spin{display:inline-flex;flex-direction:row;align-items:center;gap:4px;color:var(--app-primary-foreground)}
@@ -295,20 +298,20 @@ html.cct-toy-off .cct-sprite-outline{display:inline}
 @media (prefers-reduced-motion:no-preference){body:not(.vscode-reduce-motion) :is(.cct-mascot:hover,.cct-walking) .cct-sprite-frame{animation:cct-step 440ms step-end infinite}body:not(.vscode-reduce-motion) :is(.cct-mascot:hover,.cct-walking) .cct-sprite-frame:nth-child(2){animation-delay:-220ms}}
 /* claude-code-tweaks:end */
 .inputContainer_chat{bottom:4em}
-.messagesContainer_chat.messagesContainer_chat{padding-inline:max(40px,calc((100% - 680px) / 2))}
-.inputContainer_chat{left:36px;right:36px}
+.messagesContainer_chat.messagesContainer_chat{padding-inline:max(12px,calc((100% - 680px) / 2))}
+.inputContainer_chat{left:8px;right:8px}
 .inputContainer_chat>.cct-result{top:calc(100% + 10px)!important;bottom:auto!important;height:calc(var(--cct-gap) - 2 * 10px)!important}
 .inputContainer_chat::before{bottom:-100vh}
 :root{--demo-gap-extra:calc(4em - 2.5em)}
 .demo-spacer{flex:none;height:calc(3.5em + var(--demo-gap-extra))}
-.demo-score{position:absolute;top:calc(100% + 8px);right:6px;font-size:.8em;font-variant-numeric:tabular-nums;color:var(--app-secondary-foreground);pointer-events:none;transition:opacity .3s}
+.demo-score{position:absolute;top:calc(100% + 8px);right:6px;font:.8em var(--app-monospace-font-family);font-variant-numeric:tabular-nums;color:var(--app-secondary-foreground);pointer-events:none;transition:opacity .3s}
 html.cct-result-up .demo-score{opacity:0}
 @media (max-width:600px){:root{--vscode-chat-font-size:16px}}
-@media (pointer:coarse){.demo-mascot{min-width:44px;min-height:44px;align-items:center;justify-content:center}.demo-send{min-height:44px;padding-inline:16px}.demo-text{box-sizing:border-box;min-height:44px;padding-block:10px}.demo-theme{width:44px;height:44px}.cct-picker-handle,.cct-picker-slot,.cct-picker-all{width:44px;height:44px}.cct-picker-slot,.cct-picker-handle-glyph{font-size:20px}.cct-picker-handle,.cct-picker-all{font-size:11px}.cct-picker-shells{bottom:calc(.5em + 44px + 4px)}.cct-picker-items{max-width:calc(5 * 44px + 4 * 3px)}html.cct-practicing .messagesContainer_chat.stickyMode_chat{padding-bottom:calc(2.5em + .75em + 3.5em + 44px + 4px)}.cct-practice .icon_spin{position:relative}.cct-practice .icon_spin::after{content:"";position:absolute;inset:calc((44px - 100%) / -2)}}
+@media (pointer:coarse){.demo-mascot{min-width:44px;min-height:44px;align-items:center;justify-content:center}.demo-send{min-height:44px;padding-inline:16px}.demo-text{box-sizing:border-box;min-height:44px;padding-block:10px}.demo-corner>button{width:44px;height:44px}.cct-picker-handle,.cct-picker-slot,.cct-picker-all{width:44px;height:44px}.cct-picker-slot,.cct-picker-handle-glyph{font-size:20px}.cct-picker-handle,.cct-picker-all{font-size:11px}.cct-picker-shells{bottom:calc(.5em + 44px + 4px)}.cct-picker-items{max-width:calc(5 * 44px + 4 * 3px)}html.cct-practicing .messagesContainer_chat.stickyMode_chat{padding-bottom:calc(2.5em + .75em + 3.5em + 44px + 4px)}.cct-practice .icon_spin{position:relative}.cct-practice .icon_spin::after{content:"";position:absolute;inset:calc((44px - 100%) / -2)}}
 </style>
 </head>
 <body>
-<button class="demo-theme" type="button"></button>
+<div class="demo-corner"><button class="demo-fullscreen" type="button" hidden></button><button class="demo-theme" type="button"></button></div>
 <main class="demo-chat">
 <div class="messagesContainer_chat stickyMode_chat">
 <div class="demo-message">
